@@ -1,0 +1,8 @@
+#ifndef PINGHENGCHE_DISPLAY_H
+#define PINGHENGCHE_DISPLAY_H
+
+
+void Display_OLED (void);
+
+
+#endif //PINGHENGCHE_DISPLAY_H

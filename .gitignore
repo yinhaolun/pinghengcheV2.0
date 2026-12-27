@@ -1,0 +1,19 @@
+# 构建产物（不上传）
+build/
+cmake-build-*/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+*.a
+
+# IDE 配置（不上传）
+.idea/
+.vscode/
+*.uvgui.*
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
