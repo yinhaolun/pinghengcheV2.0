@@ -69,7 +69,6 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 uint8_t esp_rx;
-static uint32_t last_vofa = 0;      /* 上次发送时的 DWT->CYCCNT */
 /* USER CODE END 0 */
 
 /**
@@ -147,24 +146,6 @@ int main(void)
       last_plot = now;
       BlueSerial_Printf("[plot,%.2f,%.2f]", Angle, AnglePID.Target);
     }
-
-    // /* ---------- VOFA FireWater 遥测（20ms 一帧） ---------- */
-    // {
-    //   uint32_t now = DWT->CYCCNT;
-    //   if ((uint32_t)(now - last_vofa) >= 72000UL * 20UL)   /* 20ms @72MHz */
-    //   {
-    //     last_vofa = now;
-    //
-    //     char buf[96];
-    //     int n = snprintf(buf, sizeof(buf), "%.2f,%.2f\n", Angle, AnglePID.Target);
-    //     HAL_UART_Transmit(&huart1, (uint8_t *)buf, (uint16_t)n, 50);
-    //   }
-    // }
-    // if (Ultrasonic_HasNewData())
-    // {
-    //   uint32_t dist = Ultrasonic_GetDistanceCm();   /* cm；0 = 无效/超时 */
-    //   (void)dist;    /* 这里可以存变量 / 显示 / 以后做避障用 */
-    // }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
